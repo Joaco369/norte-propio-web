@@ -1,0 +1,209 @@
+/* Norte propio — web
+   Mismos colores que los fondos de la app: Piedra (default), Papel, Brasa, Norte.
+   Sin fuentes externas: ui-serif es New York en Safari, igual que las frases de la app. */
+
+:root {
+  --piedra: #2B2A28;
+  --papel: #F2EEE6;
+  --brasa: #A54C2B;
+  --norte: #1F3A5F;
+
+  --bg: var(--piedra);
+  --text: var(--papel);
+  --text-2: rgba(242, 238, 230, 0.68);
+  --line: rgba(242, 238, 230, 0.14);
+  --card: rgba(242, 238, 230, 0.05);
+
+  --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+
+  --measure: 40rem;
+  --s-xs: 0.5rem;
+  --s-s: 0.75rem;
+  --s-m: 1rem;
+  --s-l: 1.5rem;
+  --s-xl: 2.5rem;
+  --s-xxl: 4.5rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--papel); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--papel); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--s-l);
+}
+
+/* Barra superior */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--s-l);
+  padding-bottom: var(--s-l);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-s);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.top nav { display: flex; gap: var(--s-l); font-size: 0.9375rem; color: var(--text-2); }
+.top nav a { text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current="page"] { color: var(--text); }
+
+/* Portada */
+.hero { padding: var(--s-xxl) 0 var(--s-xl); }
+.hero .icon {
+  width: 96px; height: 96px; border-radius: 22px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 8vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: var(--s-xl) 0 var(--s-m);
+}
+.hero p.lead {
+  font-size: 1.25rem;
+  color: var(--text-2);
+  margin: 0 0 var(--s-xl);
+  max-width: 30rem;
+}
+.soon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-xs);
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.soon::before {
+  content: "";
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--brasa);
+}
+
+/* Frase de muestra */
+.quote {
+  margin: var(--s-xxl) 0;
+  padding: var(--s-xl) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.quote blockquote {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.quote figcaption { margin-top: var(--s-m); color: var(--text-2); }
+.quote figcaption::before { content: "— "; }
+
+/* Lo que trae */
+.section-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin: 0 0 var(--s-l);
+}
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-xl);
+}
+@media (min-width: 640px) {
+  .features { grid-template-columns: 1fr 1fr; column-gap: var(--s-xl); }
+}
+.features h3 { font-size: 1.0625rem; font-weight: 600; margin: 0 0 var(--s-xs); }
+.features p { margin: 0; color: var(--text-2); }
+
+.swatches { display: flex; gap: var(--s-xs); margin-top: var(--s-s); }
+.swatches span {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid var(--line);
+}
+
+/* Privacidad resumida */
+.promise {
+  margin: var(--s-xxl) 0;
+  padding: var(--s-xl);
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.promise h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0 0 var(--s-s);
+}
+.promise p { margin: 0 0 var(--s-m); color: var(--text-2); }
+.promise p:last-child { margin-bottom: 0; }
+
+/* Textos legales */
+.doc { padding: var(--s-xl) 0 var(--s-xxl); }
+.doc h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 7vw, 3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 var(--s-xs);
+}
+.doc .updated { color: var(--text-2); font-size: 0.9375rem; margin: 0 0 var(--s-xl); }
+.doc .intro { font-size: 1.25rem; line-height: 1.5; margin: 0 0 var(--s-xl); }
+.doc h2 { font-size: 1.1875rem; font-weight: 600; margin: var(--s-xl) 0 var(--s-s); }
+.doc p, .doc li { color: var(--text-2); }
+.doc p { margin: 0 0 var(--s-m); }
+.doc ul { padding-left: 1.2rem; margin: 0 0 var(--s-m); }
+.doc li { margin-bottom: var(--s-xs); }
+.doc strong { color: var(--text); font-weight: 600; }
+
+/* Pie */
+footer {
+  border-top: 1px solid var(--line);
+  padding: var(--s-xl) 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-m) var(--s-l); justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: var(--s-l); }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--text); text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .top nav { gap: var(--s-m); }
+  .promise { padding: var(--s-l); }
+}
